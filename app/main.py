@@ -15,7 +15,7 @@ def index():
             r.lpush('moods_history', mood)
         return redirect(url_for('index'))
     moods = r.lrange('moods_history', 0, 9)
-    return render_template('index.html', moods=moods)
+    return render_template('main.html', moods=moods)
 
 @app.route('/health')
 def health():
