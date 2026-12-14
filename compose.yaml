@@ -1,0 +1,24 @@
+services:
+  webapp:
+    build: .
+    container_name: mood-webapp
+    ports:
+      - "8080:5000"
+    environment:
+      - REDIS_HOST=redis
+    depends_on:
+      - redis
+    networks:
+      - moodnet
+
+  redis:
+    image: redis:7-alpine
+    container_name: mood-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - moodnet
+
+networks:
+  moodnet:
+    driver: bridge

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Трекер настроения</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto; text-align: center; }
+        select, button { padding: 10px; font-size: 16px; margin: 10px; }
+        ul { list-style-type: none; padding: 0; }
+        li { background: #f0f0f0; margin: 5px; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Трекер настроения v1.0</h1>
+    <form method="POST">
+        <label>Как ваше настроение сейчас?</label><br>
+        <select name="mood">
+            <option value="Отличное">Отличное</option>
+            <option value="Хорошее">Хорошее</option>
+            <option value="Нормальное">Нормальное</option>
+            <option value="Грустное">Грустное</option>
+            <option value="Злое">Злое</option>
+        </select>
+        <br>
+        <button type="submit">Сохранить</button>
+    </form>
+    <h2>История настроений:</h2>
+    <ul>
+        {% for mood in moods %}
+        <li>{{ mood }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
